@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arunachal Trip Expense Splitter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">TRAVEL TOGETHER · SETTLE EASILY</p>
+      <h1>Arunachal Trip<br><span>Expense Splitter</span></h1>
+      <p class="intro">Track shared expenses, see everyone's fair share, and settle up without the awkward maths.</p>
+      <form id="tripForm" class="trip-form">
+        <label for="tripName">Trip name</label>
+        <div class="inline"><input id="tripName" required value="Arunachal Trip"><button>Save trip</button></div>
+        <p id="tripMessage" class="message"></p>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <article class="stat"><p>Total expenses</p><strong id="totalExpenses">₹0.00</strong><small>All recorded expenses</small></article>
+      <article class="stat"><p>People</p><strong id="peopleCount">0</strong><small>In this trip</small></article>
+      <article class="stat"><p>Expenses</p><strong id="expenseCount">0</strong><small>Entries recorded</small></article>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow dark">YOUR TRAVEL GROUP</p><h2>Participants</h2>
+      <form id="participantForm" class="form-grid">
+        <div><label for="participantName">Name</label><input id="participantName" required placeholder="e.g. Aarav"></div>
+        <div><label for="participantEmail">Email (optional)</label><input id="participantEmail" type="email" placeholder="name@example.com"></div>
+        <button>Add participant</button>
+      </form>
+      <p id="participantMessage" class="message"></p>
+      <div id="participants" class="people-list empty">No participants yet. Add your travel group.</div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow dark">RECORD SPENDING</p><h2>Add an expense</h2>
+      <form id="expenseForm" class="form-grid expense-grid">
+        <div><label for="expenseTitle">Expense name</label><input id="expenseTitle" required placeholder="e.g. Cab"></div>
+        <div><label for="expenseAmount">Amount (₹)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" required placeholder="500"></div>
+        <div><label for="paidBy">Paid by</label><select id="paidBy" required><option value="">Add participants first</option></select></div>
+        <fieldset class="split-field"><legend>Split between</legend><div id="splitPeople" class="check-list">Add participants first.</div></fieldset>
+        <button id="addExpenseButton">Add expense</button>
+      </form>
+      <p id="expenseMessage" class="message"></p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow dark">TRIP ACTIVITY</p><h2>Expense history</h2>
+      <div id="expenses" class="table-wrap empty">No expenses recorded yet.</div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow dark">FAIR SHARE</p><h2>Balances</h2>
+      <div id="balances" class="table-wrap empty">Add participants and expenses to see balances.</div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow dark">SETTLE UP</p><h2>Suggested payments</h2>
+      <div id="settlements" class="settlement-list empty">No payments to settle yet.</div>
+    </section>
+    <p id="globalMessage" class="message"></p>
+    <footer>Arunachal Trip Expense Splitter · Data stored in your connected database</footer>
+  </main>
+</body>
+</html>
